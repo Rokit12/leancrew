@@ -1,0 +1,49 @@
+{
+ "app": "leancrew",
+ "scenes": [
+  {
+   "do": "card",
+   "title": "Lean Crew",
+   "lines": [
+    "Theme 8 · Token efficiency",
+    "Share memory, send less. Measured, at equal quality."
+   ],
+   "say": "Lean Crew. A crew of agents that share findings in Meko instead of resending everything. This recording runs on the local Meko stand-in, so it is fast and repeatable. The closing card shows the numbers from the live run on hosted Meko with Claude."
+  },
+  {
+   "do": "step",
+   "step": "index",
+   "say": "Forty documents are indexed once into a Meko knowledge base."
+  },
+  {
+   "do": "step",
+   "step": "baseline",
+   "say": "The baseline runs twelve tasks. Each agent gets the full history and rereads the documents."
+  },
+  {
+   "do": "step",
+   "step": "meko",
+   "say": "The Meko run retrieves only what it needs, and reuses findings other agents have already saved."
+  },
+  {
+   "do": "step",
+   "step": "scale",
+   "say": "The scaling sweep tries three to five agents and six to twelve tasks. The savings hold across every size."
+  },
+  {
+   "do": "item",
+   "match": "",
+   "say": "Here is one task, with the tokens for each agent in both runs."
+  },
+  {
+   "do": "card",
+   "title": "Live run · hosted Meko + Claude Sonnet 5.5",
+   "lines": [
+    "Tokens: −78% live",
+    "Exact counts (count_tokens): −73% to −81%",
+    "Quality checked on every answer"
+   ],
+   "say": "Live, the crew used seventy eight percent fewer tokens, and exact token counts across the sweep show savings of seventy three to eighty one percent."
+  }
+ ]
+}

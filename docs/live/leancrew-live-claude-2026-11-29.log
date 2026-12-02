@@ -1,0 +1,32 @@
+# leancrew live run: hosted Meko (Standard tier) + claude-sonnet-5-5, started 2026-11-29T07:06:16Z
+meko: cloud | llm: claude-sonnet-5-5
+index {'added_docs': 0, 'already_present': 40}
+baseline ok
+meko ok
+{
+ "baseline": {
+  "runs": 12,
+  "tokens": 182287,
+  "tokens_in": 173091,
+  "tokens_out": 9196,
+  "per_task": 15191,
+  "latency_s": 7.12,
+  "cost": 0.6572,
+  "quality": 1.0,
+  "reused": 0
+ },
+ "meko": {
+  "runs": 12,
+  "tokens": 40858,
+  "tokens_in": 34162,
+  "tokens_out": 6696,
+  "per_task": 3405,
+  "latency_s": 10.6,
+  "cost": 0.2029,
+  "quality": 0.972,
+  "reused": 0
+ }
+}
+Token reduction: 78% at quality 97% vs 100%. Tokens = Claude usage. Latency = measured wall time + modeled LLM time (5000 in / 80 out tok/s) when no key. Cost at $3.0/M in, $15.0/M out. Quality = share of gold facts in the final brief.
+llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks
+# exit 0 after 255s

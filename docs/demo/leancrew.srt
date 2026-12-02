@@ -1,0 +1,59 @@
+1
+00:00:01,088 --> 00:00:01,720
+Lean Crew.
+
+2
+00:00:01,720 --> 00:00:05,832
+A crew of agents that share findings in Meko instead of resending everything.
+
+3
+00:00:05,832 --> 00:00:10,261
+This recording runs on the local Meko stand-in, so it is fast and repeatable.
+
+4
+00:00:10,261 --> 00:00:12,791
+The closing card shows the numbers from the
+
+5
+00:00:12,791 --> 00:00:15,006
+live run on hosted Meko with Claude.
+
+6
+00:00:15,708 --> 00:00:18,956
+Forty documents are indexed once into a Meko knowledge base.
+
+7
+00:00:19,657 --> 00:00:21,527
+The baseline runs twelve tasks.
+
+8
+00:00:21,527 --> 00:00:25,267
+Each agent gets the full history and rereads the documents.
+
+9
+00:00:25,969 --> 00:00:28,641
+The Meko run retrieves only what it needs,
+
+10
+00:00:28,641 --> 00:00:31,313
+and reuses findings other agents have already saved.
+
+11
+00:00:32,014 --> 00:00:36,302
+The scaling sweep tries three to five agents and six to twelve tasks.
+
+12
+00:00:36,302 --> 00:00:38,280
+The savings hold across every size.
+
+13
+00:00:38,985 --> 00:00:42,649
+Here is one task, with the tokens for each agent in both runs.
+
+14
+00:00:43,350 --> 00:00:47,518
+Live, the crew used seventy eight percent fewer tokens, and exact token counts
+
+15
+00:00:47,518 --> 00:00:51,366
+across the sweep show savings of seventy three to eighty one percent.

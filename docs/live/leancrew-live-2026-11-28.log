@@ -1,0 +1,32 @@
+# leancrew live run on hosted Meko (Standard tier), started 2026-11-28T19:25:36Z
+meko: cloud | llm: deterministic (no LLM key)
+index {'added_docs': 0, 'already_present': 40}
+baseline ok
+meko ok
+{
+ "baseline": {
+  "runs": 12,
+  "tokens": 142816,
+  "tokens_in": 133994,
+  "tokens_out": 8822,
+  "per_task": 11901,
+  "latency_s": 11.43,
+  "cost": 0.5343,
+  "quality": 1.0,
+  "reused": 0
+ },
+ "meko": {
+  "runs": 12,
+  "tokens": 37013,
+  "tokens_in": 28440,
+  "tokens_out": 8573,
+  "per_task": 3084,
+  "latency_s": 13.05,
+  "cost": 0.2139,
+  "quality": 1.0,
+  "reused": 0
+ }
+}
+Token reduction: 74% at quality 100% vs 100%. Tokens = estimated (word/punctuation split, ~4 chars/token) on the exact prompts. Latency = measured wall time + modeled LLM time (5000 in / 80 out tok/s) when no key. Cost at $3.0/M in, $15.0/M out. Quality = share of gold facts in the final brief.
+# exit 0 after 154s
+
