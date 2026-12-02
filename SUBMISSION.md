@@ -2,7 +2,7 @@
 
 **Theme:** Theme 8 · Token efficiency
 **One line:** Share memory, send less: measured token savings at equal quality.
-**Repository:** https://github.com/<your-account>/leancrew
+**Repository:** https://github.com/Rokit12/leancrew
 **Demo video:** [docs/demo/leancrew.mp4](docs/demo/leancrew.mp4)
 
 ## Problem
