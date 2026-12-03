@@ -2,6 +2,22 @@
 
 **Theme 8 · Token efficiency.** A four-agent incident-research crew (researcher → analyst → writer → reviewer) answers 12 questions over a 40-document corpus, twice on the same inputs: passing context the usual way, and with Meko.
 
+## Contents
+
+1. [Overview](#overview)
+2. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
+3. [Demo video](#demo-video)
+4. [Run](#run)
+5. [Setup](#setup)
+6. [Exact token counts without generating](#exact-token-counts-without-generating)
+7. [How it's built](#how-its-built)
+8. [Models](#models)
+9. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
+10. [Meko plan limits](#meko-plan-limits)
+11. [Notes](#notes)
+
+## Overview
+
 ![Lean Crew](docs/screenshots/leancrew.png)
 
 **Results, scaling sweep and methodology: [RESULTS.md](RESULTS.md)** (`python -m leancrew.results` regenerates it).
@@ -21,10 +37,18 @@ Where the savings come from: the baseline researcher reads every document about 
 
 Tokens are counted from the exact prompts with a documented estimator when no Anthropic key is set, and from Claude's reported usage when one is.
 
-## Run
-```bash
-uvicorn leancrew.server:app --port 8008     # or: python -m leancrew.headless --sweep
-```
+## Live with Claude on hosted Meko
+
+Nov 29, 2026: hosted Meko (Standard tier) plus `claude-sonnet-5-5`, every model call real (0 fallbacks), [log](docs/live/leancrew-live-claude-2026-11-29.log).
+
+| | Baseline | With Meko |
+|---|---:|---:|
+| Tokens (12 tasks, real usage) | 182,287 | **40,858** (−78%) |
+| Cost | $0.66 | **$0.20** (−69%) |
+| Quality | 100% | 97.2% |
+| Latency / task | 7.1 s | 10.6 s |
+
+Every agent is the model. The one quality miss is T09 ("who owns search?"): the model answered with the team and left out the engineering lead, whom the scorer expects; the baseline, reading the whole runbook, mentioned both. Latency is higher with Meko on hosted Meko (network round trips; with the local stand-in Meko is faster, 5.4 s vs 7.2 s). Shared findings were again not reused live: each task's findings didn't cover every field the next task needed, so it retrieved instead and kept quality.
 
 ## Demo video
 [docs/demo/leancrew.mp4](docs/demo/leancrew.mp4): narrated, captioned walk-through of every step (captions also in [leancrew.srt](docs/demo/leancrew.srt)). It is recorded from the dashboard on the local Meko stand-in, so anyone can regenerate it, and ends on the numbers from the live run on hosted Meko with Claude.
@@ -36,6 +60,10 @@ Narration is in `docs/demo/narration.json`. The voice is Piper (`pip install pip
 Shot list for a longer hand-recorded version:
 Index → baseline (open T01: 11k-token prompts) → Meko (open T01: chunk retrieval, gap fill, 2k tokens) → open T11: REUSE, no documents re-read → scoreboard and RESULTS.md table + sweep.
 
+## Run
+```bash
+uvicorn leancrew.server:app --port 8008     # or: python -m leancrew.headless --sweep
+```
 
 ## Setup
 
@@ -56,25 +84,6 @@ Lean Crew's claim is a token comparison, so the counts should be exact even when
 
 The rough estimator used before undercounted by about a quarter on both sides (142k against 194k baseline tokens), so the reduction it reported was right, but the absolute numbers weren't. Live runs with generation use the usage the API reports. The dry-run mode is in the shared model wrapper, so any of the eight apps can measure its prompts the same way.
 
-## Live with Claude on hosted Meko
-
-Nov 29, 2026: hosted Meko (Standard tier) plus `claude-sonnet-5-5`, every model call real (0 fallbacks), [log](docs/live/leancrew-live-claude-2026-11-29.log).
-
-| | Baseline | With Meko |
-|---|---:|---:|
-| Tokens (12 tasks, real usage) | 182,287 | **40,858** (−78%) |
-| Cost | $0.66 | **$0.20** (−69%) |
-| Quality | 100% | 97.2% |
-| Latency / task | 7.1 s | 10.6 s |
-
-Every agent is the model. The one quality miss is T09 ("who owns search?"): the model answered with the team and left out the engineering lead, whom the scorer expects; the baseline, reading the whole runbook, mentioned both. Latency is higher with Meko on hosted Meko (network round trips; with the local stand-in Meko is faster, 5.4 s vs 7.2 s). Shared findings were again not reused live: each task's findings didn't cover every field the next task needed, so it retrieved instead and kept quality.
-
-## Models
-
-With `ANTHROPIC_API_KEY` set, agents call Claude (`claude-sonnet-5-5` by default; set `LLM_MODEL` to change it). Here the model is every agent: researcher, analyst, writer, reviewer and editor. What stays deterministic, so results are auditable and replayable: retrieval, gap filling, which findings may be reused, and the quality score (gold facts present in the brief).
-
-Without a key, each model call is replaced by deterministic text built from the same retrieved context, and tokens are estimated from the exact prompt. Every run with a key ends with a line like `llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks`. Any call that failed is counted as a fallback and its error is shown, never hidden. Extended thinking is off for these short, structured turns (`LLM_THINKING=1` turns it on).
-
 ## How it's built
 
 ```
@@ -87,6 +96,12 @@ scripts/       screenshots.py: runs the dashboard and captures docs/screenshots/
 ```
 
 Offline runs use `mekokit`'s local stand-in, which implements Meko's tool names and the response shapes verified on hosted Meko. Live runs use the same code against `https://mcp.mekodata.ai/mcp` (logs in [docs/live](docs/live)).
+
+## Models
+
+With `ANTHROPIC_API_KEY` set, agents call Claude (`claude-sonnet-5-5` by default; set `LLM_MODEL` to change it). Here the model is every agent: researcher, analyst, writer, reviewer and editor. What stays deterministic, so results are auditable and replayable: retrieval, gap filling, which findings may be reused, and the quality score (gold facts present in the brief).
+
+Without a key, each model call is replaced by deterministic text built from the same retrieved context, and tokens are estimated from the exact prompt. Every run with a key ends with a line like `llm: claude-sonnet-5-5 · 96 model calls · 0 fallbacks`. Any call that failed is counted as a fallback and its error is shown, never hidden. Extended thinking is off for these short, structured turns (`LLM_THINKING=1` turns it on).
 
 ## What running on hosted Meko taught us
 
