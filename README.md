@@ -2,6 +2,8 @@
 
 **Theme 8 · Token efficiency.** A four-agent incident-research crew (researcher → analyst → writer → reviewer) answers 12 questions over a 40-document corpus, twice on the same inputs: passing context the usual way, and with Meko.
 
+**Key tools:** **Anthropic `count_tokens`** (exact token counts, free, without generating).
+
 ## Contents
 
 1. [Overview](#overview)
