@@ -1,0 +1,338 @@
+{
+ "rolled_back": {},
+ "app": "leancrew",
+ "meko": "cloud",
+ "model": "claude-sonnet-5-5",
+ "date": "2026-12-04",
+ "probes_before": {
+  "summary": {
+   "keywords": {
+    "n": 8,
+    "hit@1": 0.375,
+    "hit@3": 0.625,
+    "mrr": 0.569
+   },
+   "question": {
+    "n": 8,
+    "hit@1": 0.125,
+    "hit@3": 0.375,
+    "mrr": 0.333
+   }
+  },
+  "probes": {
+   "keywords": [
+    {
+     "q": "INC-3101 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 10,
+     "top": "FINDING [payments Q3] INC-3105: Duration: 87 minutes of customer impact"
+    },
+    {
+     "q": "INC-3102 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 4,
+     "top": "FINDING [payments Q3] INC-3104: Duration: 52 minutes of customer impact"
+    },
+    {
+     "q": "INC-3103 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 2,
+     "top": "FINDING [payments Q3] INC-3105: Duration: 87 minutes of customer impact"
+    },
+    {
+     "q": "INC-3104 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 1,
+     "top": "FINDING [payments Q3] INC-3104: Duration: 52 minutes of customer impact"
+    },
+    {
+     "q": "INC-3105 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 1,
+     "top": "FINDING [payments Q3] INC-3105: Duration: 87 minutes of customer impact"
+    },
+    {
+     "q": "INC-3106 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 5,
+     "top": "FINDING [payments Q3] INC-3105: Duration: 87 minutes of customer impact"
+    },
+    {
+     "q": "INC-3107 auth root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 2,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "INC-3108 auth root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 1,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    }
+   ],
+   "question": [
+    {
+     "q": "What was the root cause of incident INC-3101, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 6,
+     "top": "FINDING [auth Q3] INC-3110: Duration: 147 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3102, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 2,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3103, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": null,
+     "top": "FINDING [auth Q3] INC-3110: Duration: 147 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3104, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 4,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3105, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 2,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3106, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": null,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3107, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 4,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3108, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 1,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    }
+   ]
+  }
+ },
+ "probes_after": {
+  "summary": {
+   "keywords": {
+    "n": 8,
+    "hit@1": 0.375,
+    "hit@3": 0.625,
+    "mrr": 0.569
+   },
+   "question": {
+    "n": 8,
+    "hit@1": 0.125,
+    "hit@3": 0.375,
+    "mrr": 0.333
+   }
+  },
+  "probes": {
+   "keywords": [
+    {
+     "q": "INC-3101 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 10,
+     "top": "FINDING [payments Q3] INC-3105: Duration: 87 minutes of customer impact"
+    },
+    {
+     "q": "INC-3102 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 4,
+     "top": "FINDING [payments Q3] INC-3104: Duration: 52 minutes of customer impact"
+    },
+    {
+     "q": "INC-3103 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 2,
+     "top": "FINDING [payments Q3] INC-3105: Duration: 87 minutes of customer impact"
+    },
+    {
+     "q": "INC-3104 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 1,
+     "top": "FINDING [payments Q3] INC-3104: Duration: 52 minutes of customer impact"
+    },
+    {
+     "q": "INC-3105 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 1,
+     "top": "FINDING [payments Q3] INC-3105: Duration: 87 minutes of customer impact"
+    },
+    {
+     "q": "INC-3106 payments root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 5,
+     "top": "FINDING [payments Q3] INC-3105: Duration: 87 minutes of customer impact"
+    },
+    {
+     "q": "INC-3107 auth root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 2,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "INC-3108 auth root cause duration follow-up owning team on-call",
+     "dp": "leancrew-corpus",
+     "rank": 1,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    }
+   ],
+   "question": [
+    {
+     "q": "What was the root cause of incident INC-3101, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 6,
+     "top": "FINDING [auth Q3] INC-3110: Duration: 147 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3102, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 2,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3103, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": null,
+     "top": "FINDING [auth Q3] INC-3110: Duration: 147 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3104, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 4,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3105, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 2,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3106, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": null,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3107, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 4,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    },
+    {
+     "q": "What was the root cause of incident INC-3108, and how long did it last?",
+     "dp": "leancrew-corpus",
+     "rank": 1,
+     "top": "FINDING [auth Q2] INC-3108: Duration: 20 minutes of customer impact"
+    }
+   ]
+  }
+ },
+ "loops": [
+  {
+   "datapack": "leancrew-corpus",
+   "fixes": [
+    {
+     "query": "What follow-up actions came out of the billing-export Q3 2026 incidents? billing-export Q3 root cause duration follow-up owning team on-call",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "Recap the auth Q3 2026 incidents again for the quarterly review, with durations. auth Q3 root cause duration follow-up owning team on-call",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "Summarize the auth incidents in Q2 2026: causes and durations. auth Q2 root cause duration follow-up owning team on-call",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "Who owns search and what is its availability SLO? search  root cause duration follow-up owning team on-call",
+     "question": "Which team owns the search service, and what is its availability SLO?",
+     "before": "low",
+     "after": "low",
+     "before_score": null,
+     "after_score": null,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "f0bb9e72-6075-415f-b623-90a60a153d01"
+     }
+    },
+    {
+     "query": "What caused the notifications incidents in Q2 2026 and how long were they? notifications Q2 root cause duration follow-up owning team on-call",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "For the payments Q3 2026 incidents, what follow-up actions were agreed? payments Q3 root cause duration follow-up owning team on-call",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "List the billing-export incidents in Q3 2026 with root causes and durations. billing-export Q3 root cause duration follow-up owning team on-call",
+     "before": "low",
+     "after": "low",
+     "fixed": false,
+     "why": "no result answers it"
+    },
+    {
+     "query": "What is the on-call rotation and escalation path for notifications? notifications  root cause duration follow-up owning team on-call",
+     "question": "What is the on-call rotation and escalation path for the notifications service?",
+     "before": "low",
+     "after": "low",
+     "before_score": null,
+     "after_score": null,
+     "fixed": false,
+     "verify": {
+      "test_prompt_id": "c0f4cd9b-d19d-4336-8dcf-d974cdc3bb27"
+     }
+    }
+   ],
+   "tried": 8,
+   "noted": 2,
+   "score_up": 0,
+   "mean_lift": null,
+   "band_up": 0,
+   "fixed": 0
+  }
+ ],
+ "quality_before": {
+  "leancrew-corpus": {
+   "pct": 0,
+   "potential_pct": 100,
+   "searches": 35,
+   "high": 0
+  }
+ },
+ "quality_after": {
+  "leancrew-corpus": {
+   "pct": 0,
+   "potential_pct": 100,
+   "searches": 64,
+   "high": 0
+  }
+ }
+}

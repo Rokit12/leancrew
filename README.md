@@ -7,16 +7,18 @@
 ## Contents
 
 1. [Overview](#overview)
-2. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
-3. [Demo video](#demo-video)
-4. [Run](#run)
-5. [Setup](#setup)
-6. [Exact token counts without generating](#exact-token-counts-without-generating)
-7. [How it's built](#how-its-built)
-8. [Models](#models)
-9. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
-10. [Meko plan limits](#meko-plan-limits)
-11. [Notes](#notes)
+2. [Architecture](#architecture)
+3. [Retrieval quality and Meko self-learning](#retrieval-quality-and-meko-self-learning)
+4. [Live with Claude on hosted Meko](#live-with-claude-on-hosted-meko)
+5. [Demo video](#demo-video)
+6. [Run](#run)
+7. [Setup](#setup)
+8. [Exact token counts without generating](#exact-token-counts-without-generating)
+9. [How it's built](#how-its-built)
+10. [Models](#models)
+11. [What running on hosted Meko taught us](#what-running-on-hosted-meko-taught-us)
+12. [Meko plan limits](#meko-plan-limits)
+13. [Notes](#notes)
 
 ## Overview
 
@@ -38,6 +40,49 @@ That run's first attempt scored 92% quality and caught a real bug, now fixed. Ta
 Where the savings come from: the baseline researcher reads every document about the service and each agent receives the whole history; with Meko the corpus is indexed once, the researcher sends only relevant chunks (with targeted gap-filling retrievals so nothing is missed), findings go to shared memory, downstream agents read findings, and three later tasks are answered from findings earlier tasks saved. Per-turn token counts are recorded on each Meko trace with `track_token_usage`.
 
 Tokens are counted from the exact prompts with a documented estimator when no Anthropic key is set, and from Claude's reported usage when one is.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  C[40 incident reports] -->|index once| KB[(leancrew-corpus KB)]
+  T[Task] --> A1[Agent 1] & A2[Agent 2] & A3[Agent N]
+  A1 & A2 & A3 -->|check shared findings first| F[(Meko memories<br/>FINDING per field)]
+  A1 & A2 & A3 -->|only missing fields| KB
+  A1 & A2 & A3 -->|write findings| F
+  A1 & A2 & A3 --> CT[Anthropic count_tokens<br/>exact token counts]
+  B[Baseline crew] -->|full history + all docs| CT
+  SL[Meko self-learning] -.->|weak searches → context notes| KB
+```
+
+Solid arrows are what agents read and write in Meko; dotted ones are traces and the self-learning loop.
+
+## Retrieval quality and Meko self-learning
+
+Every repo ships `mekokit/learning.py`, which uses Meko's self-learning tools on the hosted service. It runs in five steps:
+
+1. `selflearning_query_log` lists the agents' searches that Meko rated low or mid.
+2. For each one, Claude checks whether any stored memory or knowledge document answers it.
+3. If one does, the loop adds a `CONTEXT NOTE` memory that pairs the question with that answer word for word.
+4. `selflearning_verify` asks Meko to replay the original search and say whether its score went up.
+5. Eight held-out probes (`leancrew/probes.py`) score retrieval before and after, with hit@1, hit@3 and MRR. If those probes get worse, the loop deletes its own notes.
+
+Run on hosted Meko, 2026-12-04 ([json](docs/live/selflearning-cloud-2026-12-04.json)):
+
+| Probes (held out) | hit@1 | hit@3 | MRR |
+|---|---:|---:|---:|
+| Before · as agents ask today | 38% | 62% | 0.57 |
+| Before · as a plain question | 12% | 38% | 0.33 |
+| After loop · as agents ask today | 38% | 62% | 0.57 |
+| After loop · as a plain question | 12% | 38% | 0.33 |
+
+| Datapack (Meko's replay of real agent searches) | Weak searches | Note added | Score up | Mean score gain | Band up | Reached high |
+|---|---:|---:|---:|---:|---:|---:|
+| leancrew-corpus | 8 | 2 | 0 | – | 0 | 0 |
+
+The loop added 2 notes, and neither changed Meko's replay score. The incident probes are the weakest of the 8 apps (MRR 0.57, and 0.33 for plain questions), so the next step is more corpus content, not more notes.
+
+Run it yourself: `MEKO_MODE=cloud python -m mekokit.learning leancrew`. Use `--seed` for the local stand-in.
 
 ## Live with Claude on hosted Meko
 
